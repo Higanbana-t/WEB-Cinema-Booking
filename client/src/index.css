@@ -15,6 +15,36 @@
     --brand-hover: #be123c;
     --brand-accent: #d97706;
 
+    /* Biến màu bổ trợ ngữ nghĩa dùng chung cho CSS thuần */
+    --text-on-brand: #ffffff;
+    --brand-tint: rgba(225, 29, 72, 0.1);
+    --brand-border-soft: rgba(225, 29, 72, 0.4);
+    --brand-ring: rgba(225, 29, 72, 0.3);
+    --accent-tint: rgba(217, 119, 6, 0.15);
+
+    --status-danger: #dc2626;
+    --status-danger-hover: #b91c1c;
+    --status-danger-disabled: #f87171;
+    --status-danger-text: #dc2626;
+    --status-danger-tint: rgba(239, 68, 68, 0.1);
+    --status-danger-border: rgba(239, 68, 68, 0.3);
+    --status-danger-ring: rgba(239, 68, 68, 0.3);
+
+    --status-success-text: #047857;
+    --status-success-tint: rgba(16, 185, 129, 0.15);
+    --status-info-text: #0369a1;
+    --status-info-tint: rgba(14, 165, 233, 0.15);
+
+    --surface-glass: rgba(255, 255, 255, 0.9);
+    --overlay-backdrop: rgba(0, 0, 0, 0.6);
+    --overlay-badge: rgba(0, 0, 0, 0.7);
+
+    --shadow-xs: 0 1px 2px 0 rgba(15, 23, 42, 0.05);
+    --shadow-sm: 0 1px 3px 0 rgba(15, 23, 42, 0.1), 0 1px 2px -1px rgba(15, 23, 42, 0.1);
+    --shadow-md: 0 4px 6px -1px rgba(15, 23, 42, 0.1), 0 2px 4px -2px rgba(15, 23, 42, 0.1);
+    --shadow-lg: 0 10px 15px -3px rgba(15, 23, 42, 0.1), 0 4px 6px -4px rgba(15, 23, 42, 0.1);
+    --shadow-xl: 0 20px 25px -5px rgba(15, 23, 42, 0.12), 0 8px 10px -6px rgba(15, 23, 42, 0.1);
+
     /* 4 trạng thái ghế cho SeatMap & RoomPreview */
     --seat-normal: #e2e8f0;
     --seat-vip: #fef3c7;
@@ -34,6 +64,35 @@
     --brand-primary: #f43f5e;
     --brand-hover: #e11d48;
     --brand-accent: #fbbf24;
+
+    --text-on-brand: #ffffff;
+    --brand-tint: rgba(244, 63, 94, 0.15);
+    --brand-border-soft: rgba(244, 63, 94, 0.4);
+    --brand-ring: rgba(244, 63, 94, 0.3);
+    --accent-tint: rgba(251, 191, 36, 0.15);
+
+    --status-danger: #dc2626;
+    --status-danger-hover: #b91c1c;
+    --status-danger-disabled: #f87171;
+    --status-danger-text: #f87171;
+    --status-danger-tint: rgba(239, 68, 68, 0.12);
+    --status-danger-border: rgba(239, 68, 68, 0.35);
+    --status-danger-ring: rgba(239, 68, 68, 0.3);
+
+    --status-success-text: #6ee7b7;
+    --status-success-tint: rgba(16, 185, 129, 0.15);
+    --status-info-text: #7dd3fc;
+    --status-info-tint: rgba(14, 165, 233, 0.15);
+
+    --surface-glass: rgba(20, 29, 49, 0.9);
+    --overlay-backdrop: rgba(0, 0, 0, 0.65);
+    --overlay-badge: rgba(0, 0, 0, 0.72);
+
+    --shadow-xs: 0 1px 2px 0 rgba(0, 0, 0, 0.25);
+    --shadow-sm: 0 1px 3px 0 rgba(0, 0, 0, 0.35), 0 1px 2px -1px rgba(0, 0, 0, 0.3);
+    --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.35), 0 2px 4px -2px rgba(0, 0, 0, 0.3);
+    --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.4), 0 4px 6px -4px rgba(0, 0, 0, 0.3);
+    --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.5), 0 8px 10px -6px rgba(0, 0, 0, 0.35);
 
     /* 4 trạng thái ghế chế độ tối */
     --seat-normal: #334155;
@@ -62,8 +121,17 @@
 }
 
 @layer base {
+    *,
+    *::before,
+    *::after {
+        box-sizing: border-box;
+    }
+
     body {
+        margin: 0;
         background-color: var(--bg-canvas);
         color: var(--text-ink);
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
     }
 }

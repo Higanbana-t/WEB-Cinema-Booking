@@ -1,4 +1,5 @@
 import { useParams } from 'react-router-dom';
+import './SeatSelectionPage.css';
 
 export const SeatSelectionPage = () => {
   const { showtimeId } = useParams<{ showtimeId: string }>();
@@ -12,14 +13,14 @@ export const SeatSelectionPage = () => {
   // 6. Bấm tiếp tục -> useNavigate() sang /booking/confirm
 
   return (
-    <div className="rounded-2xl border border-dashed border-slate-300 bg-white p-8 dark:border-slate-700 dark:bg-slate-900">
-      <h1 className="text-2xl font-bold text-slate-900 dark:text-slate-100">
+    <div className="seat-selection-page">
+      <h1 className="seat-selection-page__title">
         Chọn ghế suất chiếu (Placeholder — TV2)
       </h1>
-      <p className="mt-2 text-sm text-slate-600 dark:text-slate-400">
+      <p className="seat-selection-page__text">
         Showtime ID: <code>{showtimeId}</code>
       </p>
-      <p className="mt-2 text-sm text-slate-600 dark:text-slate-400">
+      <p className="seat-selection-page__text">
         TODO (TV2): Vẽ sơ đồ ghế từ dữ liệu phòng, kết nối Redux <code>bookingSlice</code>, <code>useMemo</code> tổng tiền, <code>useCountdown</code> 5 phút và polling ghế.
       </p>
     </div>
