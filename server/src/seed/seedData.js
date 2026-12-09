@@ -92,7 +92,7 @@ const seedData = async () => {
         releaseDate: new Date('2024-06-14'),
         status: 'now_showing',
         posterUrl: 'https://image.tmdb.org/t/p/w500/vpnVM9B6NMmQpWeZvzLvDESb2QY.jpg',
-        trailerUrl: 'https://www.youtube.com/watch?v=LEjhY15eizg',
+        trailerUrl: 'https://www.youtube.com/watch?v=LEjhY15eCx0',
         rating: 8.5,
       },
       {
@@ -112,7 +112,7 @@ const seedData = async () => {
         duration: 150,
         releaseDate: new Date('2023-07-21'),
         status: 'now_showing',
-        posterUrl: 'https://image.tmdb.org/t/p/w500/z1p34vh7dEOnLDmyCrl4vgYKmym.jpg',
+        posterUrl: 'https://www.themoviedb.org/t/p/w1280/8Gxv8gSFCU0XGDykEGv7zR1n2ua.jpg',
         trailerUrl: 'https://www.youtube.com/watch?v=uYPbbksJxIg',
         rating: 8.9,
       },
@@ -206,7 +206,7 @@ const seedData = async () => {
         releaseDate: new Date('2027-01-22'),
         status: 'coming_soon',
         posterUrl: 'https://image.tmdb.org/t/p/w500/c5Tqxeo1UpBvnAc3csUm7j3hlQl.jpg',
-        trailerUrl: 'https://www.youtube.com/watch?v=6COmDw4Slho',
+        trailerUrl: 'https://www.youtube.com/watch?v=6COmYeLsz4c',
         rating: 8.4,
       },
       {
@@ -221,7 +221,7 @@ const seedData = async () => {
         releaseDate: new Date('2027-02-05'),
         status: 'coming_soon',
         posterUrl: 'https://image.tmdb.org/t/p/w500/z1p34vh7dEOnLDmyCrlUVLuoDzd.jpg',
-        trailerUrl: 'https://www.youtube.com/watch?v=lV1OOlknJ6s',
+        trailerUrl: 'https://www.youtube.com/watch?v=lV1OOlGwExM',
         rating: 7.8,
       },
       {
@@ -242,7 +242,7 @@ const seedData = async () => {
         releaseDate: new Date('2027-02-14'),
         status: 'coming_soon',
         posterUrl: 'https://www.themoviedb.org/t/p/w1280/2cxhvwyEwRlysAmRH4iodkvo0z5.jpg',
-        trailerUrl: 'https://www.youtube.com/watch?v=4rgIUhdqtc4',
+        trailerUrl: 'https://www.youtube.com/watch?v=4rgYUipGJNo',
         rating: 8.1,
       },
     ]);
