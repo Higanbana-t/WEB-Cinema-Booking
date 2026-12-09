@@ -206,3 +206,22 @@
   font-weight: 500;
   color: var(--status-danger-text);
 }
+
+
+.movie-detail-notice {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.movie-detail-notice__text {
+  margin: 0;
+  font-size: 0.9375rem;
+  line-height: 1.6rem;
+  color: var(--text-ink);
+}
+
+.movie-detail-notice__actions {
+  display: flex;
+  justify-content: flex-end;
+}

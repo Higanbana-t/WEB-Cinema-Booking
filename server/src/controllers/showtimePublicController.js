@@ -1,6 +1,7 @@
 import mongoose from 'mongoose';
 import Movie from '../models/Movie.js';
 import Showtime from '../models/Showtime.js';
+import '../models/Room.js';
 
 const DATE_REGEX = /^\d{4}-\d{2}-\d{2}$/;
 

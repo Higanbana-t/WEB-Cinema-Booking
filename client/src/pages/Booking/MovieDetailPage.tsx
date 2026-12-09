@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 import {
   ArrowLeft,
@@ -13,14 +13,20 @@ import {
 import axiosClient, { type NormalizedApiError } from '../../api/axiosClient';
 import { Badge } from '../../components/common/Badge';
 import { Button } from '../../components/common/Button';
+import { Modal } from '../../components/common/Modal';
 import { Spinner } from '../../components/common/Spinner';
 import type { IApiResponse, IMovie, IShowtime } from '../../types';
+import { ShowtimePicker, type ShowtimeNoticePayload } from './ShowtimePicker';
 import { TrailerModal } from './TrailerModal';
 import './MovieDetailPage.css';
 
 interface MovieDetailPayload {
   movie: IMovie;
   showtimes: IShowtime[];
+}
+
+interface NoticeModalState extends ShowtimeNoticePayload {
+  isOpen: boolean;
 }
 
 const FALLBACK_POSTER =
@@ -47,6 +53,11 @@ export const MovieDetailPage = () => {
   const [loading, setLoading] = useState<boolean>(true);
   const [errorMessage, setErrorMessage] = useState<string>('');
   const [isTrailerOpen, setIsTrailerOpen] = useState<boolean>(false);
+  const [noticeModal, setNoticeModal] = useState<NoticeModalState>({
+    isOpen: false,
+    title: '',
+    message: '',
+  });
 
   useEffect(() => {
     if (!id) {
@@ -91,6 +102,18 @@ export const MovieDetailPage = () => {
       isActive = false;
     };
   }, [id]);
+
+  const handleOpenNotice = useCallback((notice: ShowtimeNoticePayload) => {
+    setNoticeModal({
+      isOpen: true,
+      title: notice.title,
+      message: notice.message,
+    });
+  }, []);
+
+  const handleCloseNotice = useCallback(() => {
+    setNoticeModal((prev) => ({ ...prev, isOpen: false }));
+  }, []);
 
   if (loading) {
     return <Spinner label="Đang tải thông tin phim..." size="lg" />;
@@ -211,11 +234,8 @@ export const MovieDetailPage = () => {
             <Badge variant="info">{showtimes.length} suất chiếu sắp tới</Badge>
           )}
         </div>
-        <p className="movie-detail-schedule__hint">
-          {showtimes.length > 0
-            ? 'Đã tải sẵn danh sách suất chiếu. Bộ chọn lịch chiếu theo ngày sẽ được lắp ở Bước 4.'
-            : 'Phim hiện chưa có lịch chiếu khả dụng.'}
-        </p>
+
+        <ShowtimePicker showtimes={showtimes} onNotify={handleOpenNotice} />
       </section>
 
       <TrailerModal
@@ -224,6 +244,21 @@ export const MovieDetailPage = () => {
         movieTitle={movie.title}
         trailerUrl={movie.trailerUrl}
       />
+
+      <Modal
+        isOpen={noticeModal.isOpen}
+        onClose={handleCloseNotice}
+        title={noticeModal.title}
+      >
+        <div className="movie-detail-notice">
+          <p className="movie-detail-notice__text">{noticeModal.message}</p>
+          <div className="movie-detail-notice__actions">
+            <Button variant="primary" onClick={handleCloseNotice}>
+              Đã hiểu
+            </Button>
+          </div>
+        </div>
+      </Modal>
     </div>
   );
 };
